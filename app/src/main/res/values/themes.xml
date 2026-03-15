@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        Base application theme.
+        NoActionBar because we use MaterialToolbar inside CoordinatorLayout.
+    -->
+    <style name="Theme.AppBlocker" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!--
+        Splash screen theme — applied to MainActivity via android:theme in the manifest.
+
+        The androidx-splashscreen library (core-splashscreen) backports the Android 12
+        forced-splash behaviour to API 23+.  Without this the system draws a plain white
+        window on API 31+ before the activity content is ready, producing an ugly flash.
+
+        Required attributes:
+          • windowSplashScreenBackground  — the solid colour shown behind the icon
+          • windowSplashScreenAnimatedIcon — the icon centred on the splash (108 × 108 dp)
+          • postSplashScreenTheme          — the real theme applied once the splash exits
+    -->
+    <style name="Theme.AppBlocker.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/dot_filled</item>
+        <item name="windowSplashScreenAnimatedIcon">@android:drawable/ic_lock_lock</item>
+        <item name="postSplashScreenTheme">@style/Theme.AppBlocker</item>
+    </style>
+
+    <!--
+        Theme for BlockScreenActivity.
+        Dark, near-opaque background so the blocked app underneath is not visible.
+        colorSurface is overridden here to match the dark background colour used
+        in activity_block_screen.xml's root LinearLayout.
+    -->
+    <style name="Theme.AppBlocker.BlockScreen" parent="Theme.AppBlocker">
+        <item name="android:windowBackground">@color/block_screen_bg</item>
+        <item name="colorSurface">@color/block_screen_bg</item>
+    </style>
+
+    <!-- ── Reusable widget styles ─────────────────────────────────────────── -->
+
+    <!--
+        Round tonal button used for every numpad key.
+        cornerRadius = half of layout_width to make it perfectly circular.
+    -->
+    <style name="NumpadButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">36dp</item>
+    </style>
+
+    <!--
+        Single PIN input dot.
+        Background is a state-list drawable (pin_dot_selector.xml):
+          • state_selected="true"  → filled circle (digit entered)
+          • default               → outlined circle (empty)
+    -->
+    <style name="PinDot">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:background">@drawable/pin_dot_selector</item>
+    </style>
+
+</resources>

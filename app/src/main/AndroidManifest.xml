@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!--
+        FOREGROUND_SERVICE_DATA_SYNC is required when targetSdk >= 34 and the
+        service uses foregroundServiceType="dataSync". Safe to declare on older
+        API levels — it is silently ignored below API 34.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!--
+        application theme = Theme.AppBlocker (base, NO splash).
+
+        Theme.AppBlocker.Splash is applied ONLY to MainActivity below.
+        Applying it to <application> would make every activity inherit
+        Theme.SplashScreen, whose attributes (e.g. windowSplashScreenAnimatedIcon)
+        fail to resolve during normal View inflation on API 31+, causing:
+          UnsupportedOperationException: Failed to resolve attribute at index 13
+        and an immediate crash in SetupActivity / BlockScreenActivity.
+    -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppBlocker">
+
+        <!-- Splash theme scoped to MainActivity ONLY -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppBlocker.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BlockScreenActivity"
+            android:exported="false"
+            android:showOnLockScreen="true"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AppBlocker.BlockScreen" />
+
+        <!--
+            foregroundServiceType="dataSync" is required when targetSdk >= 34.
+            "dataSync" is the correct type for a background data-monitoring service
+            and has been available since API 29 — no issues on API 31/32/33.
+            "specialUse" (API 34+) was deliberately avoided for API 31 compatibility.
+        -->
+        <service
+            android:name=".AppBlockerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+
+</manifest>

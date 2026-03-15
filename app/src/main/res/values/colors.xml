@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PIN dot indicator -->
+    <color name="dot_filled">#FF6200EE</color>
+    <color name="dot_empty">#00000000</color>
+
+    <!-- Error text colour (WCAG AA compliant on white/surface) -->
+    <color name="error_red">#FFB00020</color>
+
+    <!-- Dark background for the block-screen overlay -->
+    <color name="block_screen_bg">#FF1A1A2E</color>
+</resources>

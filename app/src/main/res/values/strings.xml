@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App Blocker</string>
+
+    <!-- Main screen -->
+    <string name="search_hint">Search apps…</string>
+    <string name="change_pin_title">Change PIN</string>
+    <string name="change_pin_enter_current">Enter your current PIN to continue.</string>
+    <string name="hint_current_pin">Current PIN</string>
+
+    <!-- Block screen -->
+    <string name="block_screen_title">App Locked</string>
+    <!-- %1$s = app label -->
+    <string name="blocked_app_label">Blocked: %1$s</string>
+    <!-- %1$d = attempt count -->
+    <string name="wrong_pin_message">Incorrect PIN (%1$d attempt(s))</string>
+    <string name="too_many_attempts">Too many failed attempts. Please try again later.</string>
+
+    <!-- Setup screen -->
+    <string name="setup_enter_pin">Set a 4-digit PIN</string>
+    <string name="setup_confirm_pin">Confirm your PIN</string>
+    <string name="pins_do_not_match">PINs do not match. Try again.</string>
+
+    <!-- Permissions -->
+    <string name="permission_usage_stats_title">Usage Access Required</string>
+    <string name="permission_usage_stats_message">App Blocker needs Usage Access to detect which app
+        is in the foreground. Please enable it on the next screen.</string>
+    <string name="permission_overlay_title">Display Over Other Apps</string>
+    <string name="permission_overlay_message">App Blocker needs permission to display over other apps
+        so it can show the PIN lock screen. Please enable it on the next screen.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="permission_required_toast">This permission is required for App Blocker to work.</string>
+
+    <!-- Foreground service notification -->
+    <string name="notification_title">App Blocker active</string>
+    <string name="notification_text">Tap to manage blocked apps</string>
+
+    <!-- Content descriptions (accessibility) -->
+    <string name="cd_lock_icon">Lock icon</string>
+    <string name="cd_delete">Delete last digit</string>
+    <string name="cd_app_icon">App icon</string>
+    <string name="cd_block_switch">Toggle block for this app</string>
+</resources>
